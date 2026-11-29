@@ -94,6 +94,8 @@ jobs:
               -e "s#CHROMA_HOST: chroma#CHROMA_HOST: prod-chroma#g" \
               -e "s#REDIS_HOST: redis#REDIS_HOST: prod-redis#g" \
             | kubectl apply -f -
+          kubectl patch configmap prod-rahbar-config -n rahbar --type merge -p \
+            '{"data":{"CHROMA_HOST":"prod-chroma","REDIS_HOST":"prod-redis","LLM_PROVIDER":"stub","CORPUS_DIR":"/fixtures","VERIFICATION_WORK_DIR":"/tmp/indexer/verification"}}'
 
       - name: Wait for data services
         run: |
@@ -104,7 +106,13 @@ jobs:
         run: |
           kubectl delete job/prod-indexer -n rahbar --ignore-not-found
           kubectl create job --from=cronjob/prod-reindex prod-indexer -n rahbar
-          kubectl wait --for=condition=complete job/prod-indexer -n rahbar --timeout=180s
+          if ! kubectl wait --for=condition=complete job/prod-indexer -n rahbar --timeout=300s; then
+            kubectl get pods,jobs -n rahbar -o wide
+            kubectl describe job/prod-indexer -n rahbar
+            kubectl get pods -n rahbar -l job-name=prod-indexer -o name \
+              | xargs -r -n1 kubectl logs -n rahbar --all-containers=true || true
+            exit 1
+          fi
 
       - name: Wait for API rollout status
         run: |
