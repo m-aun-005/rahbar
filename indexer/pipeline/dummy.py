@@ -56,6 +56,14 @@ def write_dummy_index(settings: IndexerSettings, client: Any) -> int:
         ids=[c.id for c in DUMMY_CHUNKS],
         documents=[c.text for c in DUMMY_CHUNKS],
         embeddings=[fake_vector(c.text) for c in DUMMY_CHUNKS],
-        metadatas=[c.metadata() for c in DUMMY_CHUNKS],
+        # Keep the legacy fixture metadata stable; the real RAGOps index uses
+        # the richer Chunk.metadata() fields for incremental updates.
+        metadatas=[{
+            "source": c.source,
+            "section": c.section,
+            "page": c.page,
+            "doc_version": c.doc_version,
+            "superseded": c.superseded,
+        } for c in DUMMY_CHUNKS],
     )
     return int(collection.count())

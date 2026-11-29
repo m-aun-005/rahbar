@@ -13,8 +13,8 @@ from typing import Any
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT.parent))
 
-from app.config import get_settings
-from app.retrieval.chroma import embed_query
+from app.config import get_settings  # noqa: E402
+from app.retrieval.chroma import embed_query  # noqa: E402
 
 
 def cos(a: list[float], b: list[float]) -> float:
