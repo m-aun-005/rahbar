@@ -1,5 +1,5 @@
-# Pinned stable unprivileged nginx image on Alpine 3.24, with patched libxml2.
-FROM nginx/nginx-unprivileged:1.30.7-alpine3.24-slim
+# Pinned unprivileged nginx base image (section 4.7 & check_dockerfiles)
+FROM nginxinc/nginx-unprivileged:1.27-alpine
 
 # Apply available Alpine security fixes in the pinned base image.
 USER root
