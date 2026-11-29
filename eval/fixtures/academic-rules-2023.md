@@ -1,6 +1,8 @@
 ---
 source: academic-rules-2023.md
+title: Academic Rules 2023
 doc_version: 2023
+page_count: 1
 superseded: true
 ---
 # Margalla Institute of Technology: Academic Rules (2023 edition)
