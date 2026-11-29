@@ -86,8 +86,11 @@ def run_pipeline(settings: IndexerSettings) -> int:
         work_dir=Path(verification_work_dir) if verification_work_dir else None,
     )
     superseded_sources = {row["file"] for row in verification["documents"] if row.get("superseded")}
+    quarantined_sources = {row["file"] for row in verification["documents"]
+                           if row.get("status") == "quarantined"}
     log("verification complete", **verification["summary"], report=verification["report_path"])
-    documents = discover(settings.corpus_dir)
+    documents = [row for row in discover(settings.corpus_dir)
+                 if row[0].name not in quarantined_sources]
     if not documents:
         raise SystemExit(f"no documents found in {settings.corpus_dir}")
     all_chunks: list[Chunk] = []

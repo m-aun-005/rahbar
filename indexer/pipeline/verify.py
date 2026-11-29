@@ -125,6 +125,7 @@ def verify_corpus(root: Path, *, report_dir: Path | None = None,
     quarantine = mutable_root / "quarantine"
     quarantine.mkdir(parents=True, exist_ok=True)
     files = sorted(p for p in root.iterdir() if p.is_file()
+                   and not p.name.lower().startswith("readme")
                    and p.suffix.lower() in {".pdf", ".md", ".txt", ".html", ".htm"})
     index_path = root / "_index.json"
     indexed = {}
@@ -259,7 +260,13 @@ def verify_corpus(root: Path, *, report_dir: Path | None = None,
             if dest.exists():
                 dest = quarantine / f"{src.stem}-{rec['sha256'][:8]}{src.suffix}"
             if src.exists():
-                shutil.move(str(src), str(dest))
+                try:
+                    shutil.move(str(src), str(dest))
+                except OSError:
+                    # Read-only image layers may not support rename across the
+                    # container's writable layer. Keep the source untouched,
+                    # but preserve a quarantine copy and exclude it downstream.
+                    shutil.copy2(src, dest)
             rec["quarantine_path"] = str(dest)
         else:
             rec.pop("_path", None)
