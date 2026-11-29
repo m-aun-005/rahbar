@@ -60,6 +60,9 @@ jobs:
           cd api && pytest --cov=app --cov-report=term-missing --cov-fail-under=60
           cd ../indexer && pytest -q
 
+      - name: Validate Assignment 03 golden set
+        run: python eval/check_golden.py
+
   manifests:
     name: Validate Manifests
     runs-on: ubuntu-latest
