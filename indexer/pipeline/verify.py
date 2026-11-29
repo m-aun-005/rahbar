@@ -52,14 +52,14 @@ def _normalized(text: str) -> set[str]:
     return {t for t in re.findall(r"[a-z0-9]{3,}", text.lower())}
 
 
-def _document_vectors(records: list[dict[str, Any]], exact_duplicate_indices: set[int], root: Path) -> tuple[dict[int, list[float]], int, int]:
+def _document_vectors(records: list[dict[str, Any]], exact_duplicate_indices: set[int], cache_root: Path) -> tuple[dict[int, list[float]], int, int]:
     """Embed distinct document text with the configured model and cache vectors by content hash."""
     from .config import get_settings
     from .embed import embed
 
     settings = get_settings()
     model_version = settings.embed_model_version or settings.embed_model
-    cache_path = root / ".verification-embeddings.json"
+    cache_path = cache_root / ".verification-embeddings.json"
     try:
         cache = json.loads(cache_path.read_text(encoding="utf-8"))
     except (OSError, ValueError):
@@ -111,10 +111,18 @@ def _shingle_similarity(left: str, right: str) -> float:
     return len(left_shingles & right_shingles) / len(union) if union else 0.0
 
 
-def verify_corpus(root: Path, *, report_dir: Path | None = None) -> dict[str, Any]:
-    """Verify top-level corpus files and quarantine any document with a failed check."""
+def verify_corpus(root: Path, *, report_dir: Path | None = None,
+                  work_dir: Path | None = None) -> dict[str, Any]:
+    """Verify corpus files, keeping mutable verification state in ``work_dir``.
+
+    A CI image may expose its corpus from a read-only filesystem.  Quarantine
+    files, the embedding cache, and reports must then be written to a separate
+    writable directory; the default preserves the normal corpus-volume layout.
+    """
     root = root.resolve()
-    quarantine = root / "quarantine"
+    mutable_root = (work_dir or root).resolve()
+    mutable_root.mkdir(parents=True, exist_ok=True)
+    quarantine = mutable_root / "quarantine"
     quarantine.mkdir(parents=True, exist_ok=True)
     files = sorted(p for p in root.iterdir() if p.is_file()
                    and p.suffix.lower() in {".pdf", ".md", ".txt", ".html", ".htm"})
@@ -212,7 +220,7 @@ def verify_corpus(root: Path, *, report_dir: Path | None = None) -> dict[str, An
                 records[i]["checks"]["uniqueness"] = {
                     "passed": False, "reason": f"exact SHA-256 duplicate of {records[dup_indices[0]]['file']}"}
     exact_duplicate_indices = {i for indices in hashes.values() for i in indices[1:]}
-    doc_vectors, embedded_docs, cached_doc_vectors = _document_vectors(records, exact_duplicate_indices, root)
+    doc_vectors, embedded_docs, cached_doc_vectors = _document_vectors(records, exact_duplicate_indices, mutable_root)
     for i, rec in enumerate(records):
         if not rec["checks"]["uniqueness"]["passed"]:
             continue
@@ -238,7 +246,7 @@ def verify_corpus(root: Path, *, report_dir: Path | None = None) -> dict[str, An
         rec["failed_checks"] = failed
         if not failed and rec.get("superseded"):
             src = Path(rec["_path"])
-            archive = root / "archive" / str(rec["logical_document_id"]) / rec["version"]
+            archive = mutable_root / "archive" / str(rec["logical_document_id"]) / rec["version"]
             archive.mkdir(parents=True, exist_ok=True)
             archived = archive / src.name
             if not archived.exists():
@@ -257,7 +265,7 @@ def verify_corpus(root: Path, *, report_dir: Path | None = None) -> dict[str, An
             rec.pop("_path", None)
             rec.pop("_text", None)
 
-    output = report_dir or (root / "reports")
+    output = report_dir or (mutable_root / "reports")
     output.mkdir(parents=True, exist_ok=True)
     report = {"run_id": datetime.now(UTC).strftime("%Y%m%dT%H%M%SZ"), "corpus": str(root),
               "documents": records,

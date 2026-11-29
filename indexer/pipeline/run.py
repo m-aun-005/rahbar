@@ -80,7 +80,11 @@ def run_pipeline(settings: IndexerSettings) -> int:
     from .store import changed_chunks, store
     from .verify import verify_corpus
 
-    verification = verify_corpus(Path(settings.corpus_dir))
+    verification_work_dir = os.environ.get("VERIFICATION_WORK_DIR")
+    verification = verify_corpus(
+        Path(settings.corpus_dir),
+        work_dir=Path(verification_work_dir) if verification_work_dir else None,
+    )
     superseded_sources = {row["file"] for row in verification["documents"] if row.get("superseded")}
     log("verification complete", **verification["summary"], report=verification["report_path"])
     documents = discover(settings.corpus_dir)
