@@ -18,7 +18,7 @@ prompt_used_context: ContextVar[str | None] = ContextVar("ragops_prompt_used", d
 def record_query(
     *, request_id: str, query: str, rewritten_query: str | None, passages: list[Any],
     response: Any, settings: Any, filters: dict[str, Any], stages_ms: dict[str, float],
-    cache: str, guardrails: list[dict[str, str]],
+    cache: str, guardrails: list[dict[str, Any]],
     collection_version: str | None = None,
     cached_from_trace_id: str | None = None,
 ) -> dict[str, Any]:
