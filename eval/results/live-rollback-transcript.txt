@@ -1,0 +1,29 @@
+Part F3 - live Deployment rollback and post-undo trace
+Transcript assembled from the terminal outputs captured by the student.
+
+Temporary live update attempt:
+$ kubectl set env deployment/api -n rahbar CHROMA_COLLECTION=rahbar-rollback-demo-empty
+deployment.apps/api env updated
+$ kubectl rollout status deployment/api -n rahbar --timeout=5m
+error: timed out waiting for the condition
+$ kubectl exec deployment/api -n rahbar -- python -c "import os; print('temporary collection:',os.getenv('CHROMA_COLLECTION'))"
+temporary collection: rahbar-live
+The new pod did not become ready; the existing live pod continued serving the old collection.
+
+Rollback:
+$ kubectl rollout undo deployment/api -n rahbar
+deployment.apps/api rolled back
+$ kubectl rollout status deployment/api -n rahbar --timeout=5m
+deployment "api" successfully rolled out
+Deployment status: 1/1 Ready. An old pod was Terminating while the current pod was Running.
+$ kubectl exec deployment/api -n rahbar -- python -c "import os; print('settings:',os.getenv('CHROMA_COLLECTION'),os.getenv('EMBED_MODEL'),os.getenv('EMBED_MODEL_VERSION'))"
+settings: rahbar-live nomic-embed-text nomic-embed-text
+
+Post-rollback smoke request:
+Trace ID: 47fd3ca7b0de47b7a828052dbacac0f8
+Collection/version: rahbar-live / rahbar-live
+Embedding model/version: nomic-embed-text / nomic-embed-text
+Generator: qwen2.5:0.5b-instruct
+The trace shows the answer incorrectly applied an FYP-I course-deficiency rule to FYP-II. The direct context says FYP-II registration is allowed only after successful completion of FYP-I. The response had no correct citation and answered_from_context=false. This is a generation-grounding failure after retrieval returned the direct supporting passage at rank 2.
+
+Full JSONL trace: traces/f3-live-rollback-trace.jsonl

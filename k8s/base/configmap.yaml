@@ -6,14 +6,19 @@ metadata:
 data:
   # Pinned embedding model across indexer and API (section 4.4)
   EMBED_MODEL: "nomic-embed-text"
+  EMBED_MODEL_VERSION: "nomic-embed-text"
   RETRIEVER: "chroma"
   LLM_PROVIDER: "ollama-host"
-  LLM_MODEL: "llama3.2:3b"
-  OLLAMA_URL: "http://host.minikube.internal:11434"
+  # Keep baseline and candidate on the same locally available model for a
+  # feasible, apples-to-apples evaluation on this laptop.
+  LLM_MODEL: "qwen2.5:0.5b-instruct"
+  OLLAMA_URL: "http://192.168.110.118:11434"
   HOSTED_BASE_URL: ""
   CHROMA_HOST: "chroma"
   CHROMA_PORT: "8000"
-  CHROMA_COLLECTION: "rahbar"
+  # Build a fresh collection with real Nomic embeddings; keep the earlier
+  # collection intact because its vectors may have been written by the offline fallback.
+  CHROMA_COLLECTION: "rahbar-live"
   REDIS_HOST: "redis"
   REDIS_PORT: "6379"
   TOP_K: "5"
@@ -23,5 +28,6 @@ data:
   ENABLE_CACHE: "true"
   CHUNK_SIZE: "400"
   CHUNK_OVERLAP: "50"
-  CORPUS_DIR: "/corpus"
+  CORPUS_DIR: "/data/corpus"
+  TRACE_DIR: "/data/traces"
   LOG_LEVEL: "INFO"

@@ -48,6 +48,11 @@ spec:
               volumeMounts:
                 - name: tmp-dir
                   mountPath: /tmp
+                - name: ragops-data
+                  mountPath: /data
           volumes:
             - name: tmp-dir
               emptyDir: {}
+            - name: ragops-data
+              persistentVolumeClaim:
+                claimName: ragops-data-pvc

@@ -9,6 +9,7 @@ spec:
   type: ClusterIP
   selector:
     app: api
+    release-track: live
   ports:
     - name: http
       port: 8000

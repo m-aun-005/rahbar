@@ -33,6 +33,7 @@ class SimpleHTMLTextExtractor(HTMLParser):
     def __init__(self) -> None:
         super().__init__()
         self.parts: list[str] = []
+        self._ignored_tags: list[str] = []
         self._in_table = False
         self._in_row = False
         self._in_cell = False
@@ -41,6 +42,20 @@ class SimpleHTMLTextExtractor(HTMLParser):
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         tag = tag.lower()
+        # Site chrome is repeated across pages and can dominate document-level
+        # embeddings, making distinct pages (for example fees vs grading) appear
+        # to be duplicates. Keep the actual page body and tables, skip chrome.
+        ignored = {
+            "head", "script", "style", "noscript", "svg", "iframe",
+            "header", "nav", "footer", "aside",
+        }
+        if self._ignored_tags:
+            if tag in ignored:
+                self._ignored_tags.append(tag)
+            return
+        if tag in ignored:
+            self._ignored_tags.append(tag)
+            return
         if tag in ("h1", "h2", "h3", "h4", "p"):
             self.parts.append("\n\n")
         elif tag == "table":
@@ -57,6 +72,13 @@ class SimpleHTMLTextExtractor(HTMLParser):
 
     def handle_endtag(self, tag: str) -> None:
         tag = tag.lower()
+        if self._ignored_tags:
+            if tag in self._ignored_tags:
+                # HTML is occasionally malformed; remove the matching ignored
+                # element and anything nested within it rather than leaking JS/CSS.
+                index = len(self._ignored_tags) - 1 - self._ignored_tags[::-1].index(tag)
+                del self._ignored_tags[index:]
+            return
         if tag in ("td", "th") and self._in_cell:
             self._row_cells.append(" ".join("".join(self._cell_text).split()))
             self._in_cell = False
@@ -69,6 +91,8 @@ class SimpleHTMLTextExtractor(HTMLParser):
             self.parts.append("\n")
 
     def handle_data(self, data: str) -> None:
+        if self._ignored_tags:
+            return
         if self._in_cell:
             self._cell_text.append(data)
         else:
@@ -202,4 +226,5 @@ def extract(path: str, doc_version: str, superseded: bool) -> Document:
         doc_version=doc_version,
         superseded=superseded,
         pages=pages,
+        document_id=file_path.stem,
     )

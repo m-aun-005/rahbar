@@ -1,0 +1,6 @@
+{
+  "document_id": "annual-report-2019-20",
+  "archived": 1,
+  "vector_delete_queued": true,
+  "next_step": "run the ingestion Job"
+}

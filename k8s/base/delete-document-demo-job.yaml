@@ -1,0 +1,58 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: delete-annual-report-demo
+  namespace: rahbar
+  labels:
+    app: indexer
+    assignment: assignment-03
+spec:
+  backoffLimit: 0
+  template:
+    metadata:
+      labels:
+        app: indexer
+        assignment: assignment-03
+    spec:
+      serviceAccountName: indexer-sa
+      automountServiceAccountToken: false
+      restartPolicy: Never
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10002
+        runAsGroup: 10002
+        fsGroup: 10002
+      containers:
+        - name: delete-document
+          image: rahbar-indexer:dev
+          imagePullPolicy: IfNotPresent
+          command:
+            - python
+            - -m
+            - pipeline.delete_document
+            - annual-report-2019-20
+            - --corpus
+            - /data/corpus
+          resources:
+            requests:
+              cpu: 50m
+              memory: 128Mi
+            limits:
+              cpu: 250m
+              memory: 256Mi
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: [ALL]
+          volumeMounts:
+            - name: tmp-dir
+              mountPath: /tmp
+            - name: ragops-data
+              mountPath: /data
+      volumes:
+        - name: tmp-dir
+          emptyDir: {}
+        - name: ragops-data
+          persistentVolumeClaim:
+            claimName: ragops-data-pvc

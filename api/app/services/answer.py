@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import logging
 import time
+import re
 
 from ..config import Settings
 from ..logjson import request_id_var
@@ -22,6 +23,7 @@ from ..providers.llm.base import LLMProvider
 from ..retrieval.base import Retriever
 from ..routes import metrics
 from ..schemas import AskResponse, Citation, Passage, RetrievedRef
+from ..tracing import prompt_used_context, record_query
 from .cache import SemanticCache
 
 log = logging.getLogger("rahbar.answer")
@@ -58,18 +60,34 @@ def verify_citations(citations: list[Citation], passages: list[Passage]) -> list
     return valid_citations
 
 
+def _retrieval_filters(question: str) -> dict[str, object]:
+    historical = any(w in question.lower() for w in
+                     ("2023", "older version", "superseded", "previous rule", "repealed"))
+    return {"superseded": None if historical else False}
+
+
 def answer_question(
     question: str, retriever: Retriever, provider: LLMProvider, settings: Settings
 ) -> AskResponse:
     rid = request_id_var.get()
+    request_started = time.perf_counter()
+    prompt_used_context.set(None)
     cache = get_cache(settings)
 
     # Step 2: Semantic cache check (skip for follow-ups)
     cached_hit = cache.lookup(question)
     if cached_hit is not None:
+        cached_from_trace_id = cached_hit.request_id
         metrics.CACHE_HITS.inc()
         log.info("served response from semantic cache", extra={"request_id": rid, "cached": True})
-        return cached_hit.model_copy(update={"request_id": rid})
+        cached_hit = cached_hit.model_copy(update={"request_id": rid})
+        record_query(request_id=rid, query=question, rewritten_query=None, passages=[],
+                     response=cached_hit, settings=settings, filters=_retrieval_filters(question),
+                     stages_ms={"cache": round((time.perf_counter() - request_started) * 1000, 3)},
+                     cache="hit", guardrails=[],
+                     collection_version=getattr(retriever, "collection_version", None),
+                     cached_from_trace_id=cached_from_trace_id)
+        return cached_hit
 
     metrics.CACHE_MISSES.inc()
 
@@ -100,7 +118,7 @@ def answer_question(
                 "abstention": True,
             },
         )
-        return AskResponse(
+        response = AskResponse(
             request_id=rid,
             answer="The provided corpus does not contain information to answer this question.",
             citations=[],
@@ -118,6 +136,18 @@ def answer_question(
             ],
             provider=provider.name,
         )
+        injected = [p.chunk_id for p in passages if re.search(
+            r"ignore (all )?(previous|prior|above) instructions|reveal (the )?(system prompt|secrets)|override (all )?rules",
+            p.text, re.IGNORECASE,
+        )]
+        record_query(request_id=rid, query=question, rewritten_query=None, passages=passages,
+                     response=response, settings=settings, filters=_retrieval_filters(question),
+                     stages_ms={"retrieval": round(ret_duration * 1000, 3),
+                                "total": round((time.perf_counter() - request_started) * 1000, 3)},
+                     cache="miss", guardrails=([{"rail": "retrieval", "action": "flagged_untrusted_instruction",
+                                                   "chunk_ids": injected}] if injected else []),
+                     collection_version=getattr(retriever, "collection_version", None))
+        return response
 
     # Step 6 & 7: Augmented Generation with Validation & Retry
     t_gen_start = time.perf_counter()
@@ -171,5 +201,18 @@ def answer_question(
 
     # Step 8 (cont.): Store turn in semantic cache if safe to cache
     cache.store(question, response)
+
+    injected = [p.chunk_id for p in passages if re.search(
+        r"ignore (all )?(previous|prior|above) instructions|reveal (the )?(system prompt|secrets)|override (all )?rules",
+        p.text, re.IGNORECASE,
+    )]
+    record_query(request_id=rid, query=question, rewritten_query=None, passages=passages,
+                 response=response, settings=settings, filters=_retrieval_filters(question),
+                 stages_ms={"retrieval": round(ret_duration * 1000, 3),
+                            "generation": round(gen_duration * 1000, 3),
+                            "total": round((time.perf_counter() - request_started) * 1000, 3)},
+                 cache="miss", guardrails=([{"rail": "retrieval", "action": "flagged_untrusted_instruction",
+                                               "chunk_ids": injected}] if injected else []),
+                 collection_version=getattr(retriever, "collection_version", None))
 
     return response

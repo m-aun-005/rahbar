@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: rahbar-candidate-config
+  namespace: rahbar
+data:
+  # C1 experiment: change only top-k (baseline 5 -> candidate 3).
+  # Keep the candidate collection separate so it cannot alter live vectors.
+  LLM_PROVIDER: "ollama-host"
+  LLM_MODEL: "qwen2.5:0.5b-instruct"
+  OLLAMA_URL: "http://192.168.110.118:11434"
+  CHROMA_COLLECTION: "rahbar-candidate"
+  TOP_K: "3"
+  RELEVANCE_FLOOR: "0.35"

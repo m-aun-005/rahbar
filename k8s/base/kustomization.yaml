@@ -7,12 +7,15 @@ resources:
   - namespace.yaml
   - serviceaccount.yaml
   - configmap.yaml
+  - ragops-data-pvc.yaml
+  - candidate-configmap.yaml
+  - ragops-gate-config.yaml
+  - api-candidate.yaml
   - services.yaml
   - chroma-statefulset.yaml
   - redis-deployment.yaml
   - api-deployment.yaml
   - ui-deployment.yaml
-  - indexer-job.yaml
   - reindex-cronjob.yaml
   - ingress.yaml
   - hpa.yaml

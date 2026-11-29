@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import hashlib
 import os
 import sys
 import time
@@ -49,10 +50,18 @@ def discover(corpus_dir: str) -> list[tuple[Path, str, bool]]:
     index = root / "_index.json"
     if index.exists():
         entries = json.loads(index.read_text(encoding="utf-8"))
-        return [(root / e["file"], str(e.get("doc_version", "unknown")),
-                 bool(e.get("superseded", False))) for e in entries]
+        indexed_paths = {str((root / e["file"]).resolve()) for e in entries}
+        result = [(root / e["file"], str(e.get("doc_version", "unknown")),
+                   bool(e.get("superseded", False))) for e in entries]
+        result = [row for row in result if row[0].is_file()]
+        for path in sorted(root.iterdir()):
+            if path.is_file() and str(path.resolve()) not in indexed_paths and path.suffix.lower() in {".pdf", ".md", ".html", ".txt"}:
+                meta = _front_matter(path) if path.suffix.lower() == ".md" else {}
+                result.append((path, meta.get("doc_version", "unknown"),
+                               meta.get("superseded", "false").lower() == "true"))
+        return result
     found = []
-    for path in sorted(root.glob("*")):
+    for path in sorted(root.iterdir()):
         if path.suffix.lower() not in {".pdf", ".md", ".html", ".txt"}:
             continue
         if path.name.lower().startswith("readme"):
@@ -68,19 +77,33 @@ def run_pipeline(settings: IndexerSettings) -> int:
     from .clean import clean
     from .embed import embed
     from .extract import extract
-    from .store import store
+    from .store import changed_chunks, store
+    from .verify import verify_corpus
 
+    verification = verify_corpus(Path(settings.corpus_dir))
+    superseded_sources = {row["file"] for row in verification["documents"] if row.get("superseded")}
+    log("verification complete", **verification["summary"], report=verification["report_path"])
     documents = discover(settings.corpus_dir)
     if not documents:
         raise SystemExit(f"no documents found in {settings.corpus_dir}")
     all_chunks: list[Chunk] = []
     for path, doc_version, superseded in documents:
+        if path.name in superseded_sources:
+            superseded = True
         doc = clean(extract(str(path), doc_version, superseded))
+        metadata = _front_matter(path) if path.suffix.lower() == ".md" else {}
+        doc.logical_document_id = metadata.get("document_id", doc.document_id)
+        doc.content_hash = hashlib.sha256("\n".join(p.text for p in doc.pages).encode("utf-8")).hexdigest()
         pieces = chunk(doc, settings.chunk_size, settings.chunk_overlap)
         log("chunked", source=path.name, chunks=len(pieces))
         all_chunks.extend(pieces)
-    vectors = embed([c.text for c in all_chunks], settings)
-    return store(all_chunks, vectors, settings)
+    pending = changed_chunks(all_chunks, settings)
+    log("incremental plan", chunks=len(all_chunks), unchanged_chunks=len(all_chunks) - len(pending),
+        chunks_to_embed=len(pending))
+    vectors = embed([c.text for c in pending], settings)
+    count = store(pending, vectors, settings)
+    log("incremental update complete", chunks_embedded=len(pending), vector_store_chunks=count)
+    return count
 
 
 def main() -> int:

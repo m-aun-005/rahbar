@@ -5,6 +5,7 @@ metadata:
   namespace: rahbar
   labels:
     app: api
+    release-track: live
 spec:
   replicas: 3
   strategy:
@@ -15,18 +16,20 @@ spec:
   selector:
     matchLabels:
       app: api
+      release-track: live
   template:
     metadata:
       labels:
         app: api
+        release-track: live
     spec:
       serviceAccountName: api-sa
       terminationGracePeriodSeconds: 30
       securityContext:
         runAsNonRoot: true
-        runAsUser: 10001
-        runAsGroup: 10001
-        fsGroup: 10001
+        runAsUser: 10002
+        runAsGroup: 10002
+        fsGroup: 10002
       containers:
         - name: api
           image: rahbar-api:dev
@@ -50,17 +53,20 @@ spec:
               port: 8000
             failureThreshold: 30
             periodSeconds: 2
+            timeoutSeconds: 5
           livenessProbe:
             httpGet:
               path: /healthz
               port: 8000
             periodSeconds: 20
-            failureThreshold: 3
+            timeoutSeconds: 5
+            failureThreshold: 6
           readinessProbe:
             httpGet:
               path: /readyz
               port: 8000
             periodSeconds: 10
+            timeoutSeconds: 5
             failureThreshold: 3
           resources:
             requests:
@@ -82,6 +88,11 @@ spec:
           volumeMounts:
             - name: tmp-dir
               mountPath: /tmp
+            - name: ragops-data
+              mountPath: /data
       volumes:
         - name: tmp-dir
           emptyDir: {}
+        - name: ragops-data
+          persistentVolumeClaim:
+            claimName: ragops-data-pvc
