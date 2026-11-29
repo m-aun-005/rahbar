@@ -1,0 +1,40 @@
+{"id": "live01", "question": "How high must my CGPA be to stay off academic warning?", "topic": "academic", "simulated": true}
+{"id": "live02", "question": "Can you explain the attendance rule for an exam?", "topic": "attendance", "simulated": true}
+{"id": "live03", "question": "How many courses may I take this semester?", "topic": "registration", "simulated": true}
+{"id": "live04", "question": "When can a professor assign an incomplete?", "topic": "grading", "simulated": true}
+{"id": "live05", "question": "How can I appeal my grade?", "topic": "appeals", "simulated": true}
+{"id": "live06", "question": "What is the course repeat policy?", "topic": "registration", "simulated": true}
+{"id": "live07", "question": "What is the BS tuition per credit?", "topic": "fees", "simulated": true}
+{"id": "live08", "question": "Can I use a generative AI assistant for coding homework?", "topic": "conduct", "simulated": true}
+{"id": "live09", "question": "What occurs at an academic dishonesty hearing?", "topic": "conduct", "simulated": true}
+{"id": "live10", "question": "What must I do to defend the final year project?", "topic": "graduation", "simulated": true}
+{"id": "live11", "question": "What is the medical absence appeal deadline?", "topic": "attendance", "simulated": true}
+{"id": "live12", "question": "What should I wear inside a teaching lab?", "topic": "laboratories", "simulated": true}
+{"id": "live13", "question": "What are the exam-week library opening hours?", "topic": "library", "simulated": true}
+{"id": "live14", "question": "What is needed to renew a merit scholarship?", "topic": "scholarships", "simulated": true}
+{"id": "live15", "question": "Does current policy require eighty percent attendance?", "topic": "attendance", "simulated": true}
+{"id": "live16", "question": "Is there a cap when I repeat a course?", "topic": "registration", "simulated": true}
+{"id": "live17", "question": "How much does the library charge per late day?", "topic": "library", "simulated": true}
+{"id": "live18", "question": "Where is the student affairs office?", "topic": "student-services", "simulated": true}
+{"id": "live19", "question": "How can students access academic transcripts?", "topic": "records", "simulated": true}
+{"id": "live20", "question": "What is the process for changing a major?", "topic": "registration", "simulated": true}
+{"id": "live21", "question": "When are final exam dates announced?", "topic": "examinations", "simulated": true}
+{"id": "live22", "question": "Can a student take summer courses?", "topic": "registration", "simulated": true}
+{"id": "live23", "question": "How is a lab safety issue reported?", "topic": "laboratories", "simulated": true}
+{"id": "live24", "question": "Does the events lecture require registration?", "topic": "events", "simulated": true}
+{"id": "live25", "question": "Where can students find the attendance appeal form?", "topic": "attendance", "simulated": true}
+{"id": "live26", "question": "Are university cards checked at the library entrance?", "topic": "library", "simulated": true}
+{"id": "live27", "question": "What are the requirements for a final project defense?", "topic": "graduation", "simulated": true}
+{"id": "live28", "question": "When must a grade appeal be filed?", "topic": "appeals", "simulated": true}
+{"id": "live29", "question": "What number should I call for an urgent campus clinic emergency?", "topic": "clinic", "simulated": true}
+{"id": "live30", "question": "Where is the campus health clinic located?", "topic": "clinic", "simulated": true}
+{"id": "live31", "question": "What parking permit color is used by visiting parents?", "topic": "parking", "simulated": true}
+{"id": "live32", "question": "Can parents park on campus on Friday afternoons?", "topic": "parking", "simulated": true}
+{"id": "live33", "question": "How much does it cost to replace a lost student smart card?", "topic": "smart-cards", "simulated": true}
+{"id": "live34", "question": "Where do I request a replacement university ID?", "topic": "smart-cards", "simulated": true}
+{"id": "live35", "question": "What is the guest Wi-Fi password for campus visitors?", "topic": "campus-wifi", "simulated": true}
+{"id": "live36", "question": "How do I connect a phone to the student wireless network?", "topic": "campus-wifi", "simulated": true}
+{"id": "live37", "question": "What time does the cafeteria stop serving dinner?", "topic": "cafeteria", "simulated": true}
+{"id": "live38", "question": "Does the cafeteria provide vegan meals?", "topic": "cafeteria", "simulated": true}
+{"id": "live39", "question": "Which shuttle route goes to the railway station?", "topic": "transport", "simulated": true}
+{"id": "live40", "question": "How much is a monthly university shuttle pass?", "topic": "transport", "simulated": true}

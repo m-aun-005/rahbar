@@ -1,5 +1,23 @@
 # RAHBAR: Grounded RAG on Kubernetes
 
+## Assignment 03: RAGOps lifecycle
+
+The RAGOps extension adds pre-chunk verification, quarantines, per-document incremental indexing, archived versions and deletion tombstones, module/retrieval/end-to-end evaluation, a ConfigMap-backed release gate, persistent per-query traces, and a query-coverage drift check. The implementation/runbook is mapped by assignment part here:
+
+| Part | Implementation and command |
+|---|---|
+| A - verification and data updates | `indexer/pipeline/verify.py`, `store.py`, `restore_version.py`, `delete_document.py`; Kubernetes sequence in [k8s/README.md](k8s/README.md) |
+| B - three-level offline suite | `eval/ragops_suite.py`; run with `python eval/ragops_suite.py --api http://localhost:8000` or as a Job |
+| C - change experiment and release gate | `eval/release_gate.py`, `eval/ragops-config.json`, separate candidate collection/Deployment; gate Job in `k8s/base/eval-job.yaml` |
+| D - observability and traceability | `api/app/tracing.py`, `traces/trace.py`, `traces/summarize.py` |
+| E - coverage and drift | `eval/coverage.py`; live queries in `eval/live_queries.jsonl`, expansion questions in `eval/golden_expansion.jsonl` |
+| F - Kubernetes execution | persistent data PVC, ingestion and evaluation Jobs, CronJob, candidate/live API Services and rollout in `k8s/` |
+
+The group must replace/mark eight human-authored golden questions, review at least eight synthetic questions, provide eight manual faithfulness labels, run the cluster Jobs, and capture the required screenshots. `python eval/check_golden.py` checks the group's golden-set work. These are group-specific actions and are not represented as already completed. Do not use checked-in or hand-edited values as measured results; preserve each run output under `eval/results/` and its trace log under `traces/`.
+
+See [the Assignment 03 report template](docs/ASSIGNMENT-03-REPORT-TEMPLATE.md), [golden-set review guide](eval/GOLDEN-REVIEW.md), and [Kubernetes runbook](k8s/README.md).
+For the end-to-end laptop setup, WSL2 instructions, Minikube creation, and the group-mate task sequence, see [the Assignment 03 execution checklist](docs/ASSIGNMENT-03-EXECUTION-CHECKLIST.md).
+
 [![CI Pipeline](https://github.com/organization/rahbar/actions/workflows/ci.yml/badge.svg)](https://github.com/organization/rahbar/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Kubernetes](https://img.shields.io/badge/Kubernetes-v1.30-326ce5.svg)](https://kubernetes.io/)

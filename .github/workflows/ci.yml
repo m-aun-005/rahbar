@@ -197,7 +197,7 @@ jobs:
           fi
           kubectl rollout status deployment/dev-redis -n rahbar --timeout=120s
           kubectl patch configmap dev-rahbar-config -n rahbar --type merge -p \
-            '{"data":{"CHROMA_HOST":"dev-chroma","REDIS_HOST":"dev-redis","LLM_PROVIDER":"stub","CORPUS_DIR":"/fixtures","RELEVANCE_FLOOR":"0.20"}}'
+            '{"data":{"CHROMA_HOST":"dev-chroma","REDIS_HOST":"dev-redis","LLM_PROVIDER":"stub","CORPUS_DIR":"/fixtures","VERIFICATION_WORK_DIR":"/tmp/indexer/verification","RELEVANCE_FLOOR":"0.20"}}'
           kubectl patch cronjob dev-reindex -n rahbar --type merge -p \
             '{"spec":{"jobTemplate":{"spec":{"backoffLimit":0,"template":{"spec":{"restartPolicy":"Never"}}}}}}'
           kubectl set image cronjob/dev-reindex indexer=rahbar-indexer:ci -n rahbar

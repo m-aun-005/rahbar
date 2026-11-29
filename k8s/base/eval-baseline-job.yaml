@@ -1,0 +1,49 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: ragops-baseline-eval
+  namespace: rahbar
+  labels:
+    app: evaluator
+spec:
+  backoffLimit: 0
+  template:
+    metadata:
+      labels: {app: evaluator}
+    spec:
+      serviceAccountName: api-sa
+      automountServiceAccountToken: false
+      enableServiceLinks: false
+      restartPolicy: Never
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10002
+        runAsGroup: 10002
+        fsGroup: 10002
+      containers:
+        - name: baseline-evaluation
+          image: rahbar-api:dev
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - configMapRef:
+                name: rahbar-config
+          command: ["python", "/app/eval/ragops_suite.py"]
+          args: ["--api", "http://api:8000", "--golden", "/app/eval/golden.jsonl",
+                 "--human-labels", "/data/eval/human_labels.jsonl"]
+          env:
+            - {name: RAGOPS_RESULT_PATH, value: "/data/eval/results/baseline-ragops.json"}
+          resources:
+            requests: {cpu: "250m", memory: "512Mi"}
+            limits: {cpu: "1500m", memory: "2Gi"}
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: {drop: [ALL]}
+          volumeMounts:
+            - {name: tmp-dir, mountPath: /tmp}
+            - {name: ragops-data, mountPath: /data}
+      volumes:
+        - name: tmp-dir
+          emptyDir: {}
+        - name: ragops-data
+          persistentVolumeClaim: {claimName: ragops-data-pvc}

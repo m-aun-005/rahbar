@@ -66,6 +66,9 @@ def _create_chunks_with_overlap(
     target_size: int,
     overlap: int,
     base_idx: int,
+    document_id: str,
+    logical_document_id: str,
+    content_hash: str,
 ) -> tuple[list[Chunk], int]:
     """Structure-aware chunking within a section with token overlap."""
     chunks: list[Chunk] = []
@@ -105,6 +108,9 @@ def _create_chunks_with_overlap(
                     page=page_num,
                     doc_version=doc_version,
                     superseded=superseded,
+                    document_id=document_id,
+                    logical_document_id=logical_document_id,
+                    content_hash=content_hash,
                 )
             )
             chunk_idx += 1
@@ -141,6 +147,9 @@ def _create_chunks_with_overlap(
                 page=page_num,
                 doc_version=doc_version,
                 superseded=superseded,
+                document_id=document_id,
+                logical_document_id=logical_document_id,
+                content_hash=content_hash,
             )
         )
         chunk_idx += 1
@@ -170,6 +179,9 @@ def chunk(doc: Document, size: int, overlap: int) -> list[Chunk]:
                 target_size=size,
                 overlap=overlap,
                 base_idx=chunk_counter,
+                document_id=doc.document_id or doc.source.rsplit(".", 1)[0],
+                logical_document_id=doc.logical_document_id or doc.document_id or doc.source.rsplit(".", 1)[0],
+                content_hash=doc.content_hash,
             )
             all_chunks.extend(produced)
 

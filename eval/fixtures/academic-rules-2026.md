@@ -1,6 +1,8 @@
 ---
 source: academic-rules-2026.md
+title: Academic Rules 2026
 doc_version: 2026
+page_count: 1
 superseded: false
 ---
 # Margalla Institute of Technology: Academic Rules (2026 edition)

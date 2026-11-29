@@ -1,0 +1,16 @@
+{
+  "decision": "REJECT",
+  "failures": [
+    "recall@5 dropped 0.0357; allowed 0.0200",
+    "human faithfulness 0.5000 is below 0.8000"
+  ],
+  "baseline": "/data/eval/results/baseline-ragops.json",
+  "candidate": "/data/eval/results/candidate-ragops.json",
+  "thresholds": {
+    "max_recall_at_5_drop": 0.02,
+    "minimum_human_faithfulness": 0.8,
+    "maximum_latency_p95_ms": 30000,
+    "abstention_correctness_must_not_drop": true
+  }
+}
+RELEASE GATE FAILED

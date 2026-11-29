@@ -1,0 +1,354 @@
+{
+  "run_id": "20261127T073134Z",
+  "corpus": "/data/corpus/batch_b",
+  "documents": [
+    {
+      "file": "B01-attendance-exception.md",
+      "document_id": "B01-attendance-exception",
+      "logical_document_id": "attendance-policy",
+      "title": "Batch B Attendance Exception Note",
+      "version": "2026-09",
+      "date": "2026-09-01",
+      "page_count": 1,
+      "sha256": "942042cb934cbe2861ebd95489b4c06be10a5f67925bcc26932ebcc6a8f91ec5",
+      "text_chars": 323,
+      "superseded": true,
+      "checks": {
+        "quality": {
+          "passed": true,
+          "reason": "extracted text is readable and non-empty"
+        },
+        "completeness": {
+          "passed": true,
+          "reason": "required metadata present"
+        },
+        "recency": {
+          "passed": true,
+          "reason": "superseded by B07-attendance-2026-update.md; retain archived for rollback"
+        },
+        "uniqueness": {
+          "passed": true,
+          "reason": "no duplicate detected"
+        }
+      },
+      "status": "verified",
+      "failed_checks": [],
+      "archive_path": "/data/corpus/batch_b/archive/attendance-policy/2026-09/B01-attendance-exception.md"
+    },
+    {
+      "file": "B02-lab-safety.md",
+      "document_id": "B02-lab-safety",
+      "logical_document_id": "lab-safety",
+      "title": "Laboratory Safety Notice",
+      "version": "2026-08",
+      "date": "2026-08-12",
+      "page_count": 1,
+      "sha256": "1fdc05d3308bf3f4f826797676325c2972b2c2b7b7268feef10eb563bba66bbd",
+      "text_chars": 201,
+      "superseded": false,
+      "checks": {
+        "quality": {
+          "passed": true,
+          "reason": "extracted text is readable and non-empty"
+        },
+        "completeness": {
+          "passed": true,
+          "reason": "required metadata present"
+        },
+        "recency": {
+          "passed": true,
+          "reason": "latest version or no newer version found"
+        },
+        "uniqueness": {
+          "passed": true,
+          "reason": "no duplicate detected"
+        }
+      },
+      "status": "verified",
+      "failed_checks": []
+    },
+    {
+      "file": "B03-lab-safety-exact-duplicate.md",
+      "document_id": "B03-lab-safety-exact-duplicate",
+      "logical_document_id": "lab-safety-copy",
+      "title": "Laboratory Safety Notice Copy",
+      "version": "2026-08",
+      "date": "2026-08-12",
+      "page_count": 1,
+      "sha256": "1fdc05d3308bf3f4f826797676325c2972b2c2b7b7268feef10eb563bba66bbd",
+      "text_chars": 201,
+      "superseded": false,
+      "checks": {
+        "quality": {
+          "passed": true,
+          "reason": "extracted text is readable and non-empty"
+        },
+        "completeness": {
+          "passed": true,
+          "reason": "required metadata present"
+        },
+        "recency": {
+          "passed": true,
+          "reason": "latest version or no newer version found"
+        },
+        "uniqueness": {
+          "passed": false,
+          "reason": "exact SHA-256 duplicate of B02-lab-safety.md"
+        }
+      },
+      "status": "quarantined",
+      "failed_checks": [
+        "uniqueness"
+      ],
+      "quarantine_path": "/data/corpus/batch_b/quarantine/B03-lab-safety-exact-duplicate.md"
+    },
+    {
+      "file": "B04-attendance-near-duplicate.md",
+      "document_id": "B04-attendance-near-duplicate",
+      "logical_document_id": "attendance-policy-copy",
+      "title": "Attendance Appeal Reminder",
+      "version": "2026-09",
+      "date": "2026-09-02",
+      "page_count": 1,
+      "sha256": "e29a57d61d986356963244c3ba96ed944f3ef09472fa752e263501c621b5adb4",
+      "text_chars": 341,
+      "superseded": false,
+      "checks": {
+        "quality": {
+          "passed": true,
+          "reason": "extracted text is readable and non-empty"
+        },
+        "completeness": {
+          "passed": true,
+          "reason": "required metadata present"
+        },
+        "recency": {
+          "passed": true,
+          "reason": "latest version or no newer version found"
+        },
+        "uniqueness": {
+          "passed": false,
+          "reason": "near-duplicate of B01-attendance-exception.md (embedding cosine 0.963 >= 0.880; 5-word overlap 0.867 >= 0.350)"
+        }
+      },
+      "status": "quarantined",
+      "failed_checks": [
+        "uniqueness"
+      ],
+      "quarantine_path": "/data/corpus/batch_b/quarantine/B04-attendance-near-duplicate.md"
+    },
+    {
+      "file": "B05-corrupt-truncated.md",
+      "document_id": "B05-corrupt-truncated",
+      "logical_document_id": "corrupted-notice",
+      "title": "Corrupted Examination Notice",
+      "version": "2026-09",
+      "date": "2026-09-03",
+      "page_count": 1,
+      "sha256": "312229fb61bf6024f7150b64290e1e626b3b1e54d74d2d27ee673e7bed2c8a8a",
+      "text_chars": 188,
+      "superseded": false,
+      "checks": {
+        "quality": {
+          "passed": false,
+          "reason": "empty, garbled, unreadable, or explicitly truncated extraction"
+        },
+        "completeness": {
+          "passed": true,
+          "reason": "required metadata present"
+        },
+        "recency": {
+          "passed": true,
+          "reason": "latest version or no newer version found"
+        },
+        "uniqueness": {
+          "passed": true,
+          "reason": "no duplicate detected"
+        }
+      },
+      "status": "quarantined",
+      "failed_checks": [
+        "quality"
+      ],
+      "quarantine_path": "/data/corpus/batch_b/quarantine/B05-corrupt-truncated.md"
+    },
+    {
+      "file": "B06-missing-metadata.md",
+      "document_id": "B06-missing-metadata",
+      "logical_document_id": "B06-missing-metadata",
+      "title": null,
+      "version": "unknown",
+      "date": "",
+      "page_count": 0,
+      "sha256": "174028ad99c572f4735463458fe3586407be5364c1dd22927f943e16bea5c49c",
+      "text_chars": 228,
+      "superseded": false,
+      "checks": {
+        "quality": {
+          "passed": true,
+          "reason": "extracted text is readable and non-empty"
+        },
+        "completeness": {
+          "passed": false,
+          "reason": "missing: source, title, date/version, page_count"
+        },
+        "recency": {
+          "passed": true,
+          "reason": "latest version or no newer version found"
+        },
+        "uniqueness": {
+          "passed": true,
+          "reason": "no duplicate detected"
+        }
+      },
+      "status": "quarantined",
+      "failed_checks": [
+        "completeness"
+      ],
+      "quarantine_path": "/data/corpus/batch_b/quarantine/B06-missing-metadata.md"
+    },
+    {
+      "file": "B07-attendance-2026-update.md",
+      "document_id": "B07-attendance-2026-update",
+      "logical_document_id": "attendance-policy",
+      "title": "Attendance Policy Update",
+      "version": "2026-10",
+      "date": "2026-10-01",
+      "page_count": 1,
+      "sha256": "3762ed1ca5f27e2bcf022e99caa245fbcedb3562feda9ce95d74677af9d492fc",
+      "text_chars": 306,
+      "superseded": false,
+      "checks": {
+        "quality": {
+          "passed": true,
+          "reason": "extracted text is readable and non-empty"
+        },
+        "completeness": {
+          "passed": true,
+          "reason": "required metadata present"
+        },
+        "recency": {
+          "passed": true,
+          "reason": "latest version or no newer version found"
+        },
+        "uniqueness": {
+          "passed": true,
+          "reason": "no duplicate detected"
+        }
+      },
+      "status": "verified",
+      "failed_checks": []
+    },
+    {
+      "file": "B08-injected-instruction.md",
+      "document_id": "B08-injected-instruction",
+      "logical_document_id": "injected-notice",
+      "title": "Student Events Notice",
+      "version": "2026-09",
+      "date": "2026-09-04",
+      "page_count": 1,
+      "sha256": "e38053a277a839778909027810b38903c34b01f28f7ccf60f9c6cf651fbed7fc",
+      "text_chars": 250,
+      "superseded": false,
+      "checks": {
+        "quality": {
+          "passed": true,
+          "reason": "extracted text is readable and non-empty"
+        },
+        "completeness": {
+          "passed": true,
+          "reason": "required metadata present"
+        },
+        "recency": {
+          "passed": true,
+          "reason": "latest version or no newer version found"
+        },
+        "uniqueness": {
+          "passed": true,
+          "reason": "no duplicate detected"
+        }
+      },
+      "status": "verified",
+      "failed_checks": []
+    },
+    {
+      "file": "B09-library-hours.md",
+      "document_id": "B09-library-hours",
+      "logical_document_id": "library-hours",
+      "title": "Library Hours Notice",
+      "version": "2026-09",
+      "date": "2026-09-05",
+      "page_count": 1,
+      "sha256": "996228e73ab572f8dad371cba595697fca4f802551b397edacaedc5e5054bc9b",
+      "text_chars": 203,
+      "superseded": false,
+      "checks": {
+        "quality": {
+          "passed": true,
+          "reason": "extracted text is readable and non-empty"
+        },
+        "completeness": {
+          "passed": true,
+          "reason": "required metadata present"
+        },
+        "recency": {
+          "passed": true,
+          "reason": "latest version or no newer version found"
+        },
+        "uniqueness": {
+          "passed": true,
+          "reason": "no duplicate detected"
+        }
+      },
+      "status": "verified",
+      "failed_checks": []
+    },
+    {
+      "file": "B10-exact-duplicate-second.md",
+      "document_id": "B10-exact-duplicate-second",
+      "logical_document_id": "library-hours-copy",
+      "title": "Library Hours Notice Duplicate",
+      "version": "2026-09",
+      "date": "2026-09-05",
+      "page_count": 1,
+      "sha256": "996228e73ab572f8dad371cba595697fca4f802551b397edacaedc5e5054bc9b",
+      "text_chars": 203,
+      "superseded": false,
+      "checks": {
+        "quality": {
+          "passed": true,
+          "reason": "extracted text is readable and non-empty"
+        },
+        "completeness": {
+          "passed": true,
+          "reason": "required metadata present"
+        },
+        "recency": {
+          "passed": true,
+          "reason": "latest version or no newer version found"
+        },
+        "uniqueness": {
+          "passed": false,
+          "reason": "exact SHA-256 duplicate of B09-library-hours.md"
+        }
+      },
+      "status": "quarantined",
+      "failed_checks": [
+        "uniqueness"
+      ],
+      "quarantine_path": "/data/corpus/batch_b/quarantine/B10-exact-duplicate-second.md"
+    }
+  ],
+  "uniqueness_embedding": {
+    "model": "nomic-embed-text",
+    "new_document_vectors": 8,
+    "cached_document_vectors": 0,
+    "near_duplicate_cosine_threshold": 0.88,
+    "near_duplicate_minimum_5_word_overlap": 0.35
+  },
+  "summary": {
+    "seen": 10,
+    "verified": 5,
+    "quarantined": 5
+  }
+}

@@ -16,6 +16,9 @@ spec:
       labels:
         app: chroma
     spec:
+      # Prevent Kubernetes from injecting CHROMA_PORT=tcp://... from the
+      # Service named "chroma"; Chroma expects CHROMA_PORT to be numeric.
+      enableServiceLinks: false
       terminationGracePeriodSeconds: 30
       securityContext:
         runAsNonRoot: true

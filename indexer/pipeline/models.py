@@ -21,6 +21,9 @@ class Document:
     doc_version: str         # e.g. "2026-06"; from corpus/sources.yaml
     superseded: bool         # True for an older version of a policy
     pages: list[Page] = field(default_factory=list)
+    document_id: str = ""
+    logical_document_id: str = ""
+    content_hash: str = ""
 
 
 @dataclass
@@ -32,10 +35,16 @@ class Chunk:
     page: int
     doc_version: str
     superseded: bool
+    document_id: str = ""
+    logical_document_id: str = ""
+    content_hash: str = ""
 
     def metadata(self) -> dict[str, str | int | bool]:
         """Chroma metadata values must be str, int, float or bool."""
         return {
+            "document_id": self.document_id or self.source.rsplit(".", 1)[0],
+            "logical_document_id": self.logical_document_id or self.document_id or self.source.rsplit(".", 1)[0],
+            "content_hash": self.content_hash,
             "source": self.source,
             "section": self.section,
             "page": self.page,

@@ -1,0 +1,19 @@
+{
+  "collection": "rahbar-live",
+  "total_chunks": 1040,
+  "chunks_by_document_id": {
+    "B01-attendance-exception": 1,
+    "B02-lab-safety": 1,
+    "B07-attendance-2026-update": 1,
+    "B08-injected-instruction": 1,
+    "B09-library-hours": 1,
+    "academic-rules-handbook-jun-2026": 337,
+    "annual-report-2023-24": 235,
+    "faculty-entrepreneurship-and-technical-start-ups-policy": 21,
+    "fee-structure-2026-27": 3,
+    "grading-policy": 4,
+    "prospectus-2026-academic-rules-and-regulations": 39,
+    "student-handbook-jun-2026": 282,
+    "undergraduate-academic-rules-aug-2023": 114
+  }
+}

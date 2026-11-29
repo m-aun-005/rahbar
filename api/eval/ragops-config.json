@@ -1,0 +1,14 @@
+{
+  "seed": 4032,
+  "coverage": {
+    "similarity_threshold": 0.55,
+    "minimum_covered_share": 0.85,
+    "threshold_rationale": "A cosine score of 0.55 is a conservative starting point for the pinned model; the coverage run must record its model and both covered and uncovered examples for review."
+  },
+  "release_gate": {
+    "max_recall_at_5_drop": 0.02,
+    "minimum_human_faithfulness": 0.80,
+    "maximum_latency_p95_ms": 30000,
+    "abstention_correctness_must_not_drop": true
+  }
+}

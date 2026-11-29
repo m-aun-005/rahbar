@@ -13,6 +13,7 @@ from pydantic import ValidationError
 
 from ...config import Settings
 from ...schemas import Answer, Passage
+from ...tracing import prompt_used_context
 
 log = logging.getLogger("rahbar.provider.hosted")
 
@@ -86,6 +87,7 @@ class HostedProvider:
 
         # Attempt 1
         try:
+            prompt_used_context.set(SYSTEM_PROMPT + "\n\n" + prompt)
             raw_output = self._call_api(prompt)
             data = json.loads(raw_output)
             return Answer.model_validate(data)
@@ -100,6 +102,7 @@ class HostedProvider:
                 "{\"reasoning\": str, \"answer\": str, \"citations\": [{\"source\": str, \"section\": str, \"page\": int}], "
                 "\"answered_from_context\": bool, \"confidence\": \"high\"|\"medium\"|\"low\"}."
             )
+            prompt_used_context.set(SYSTEM_PROMPT + "\n\n" + retry_prompt)
             raw_output = self._call_api(retry_prompt)
             data = json.loads(raw_output)
             return Answer.model_validate(data)

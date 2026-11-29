@@ -1,0 +1,13 @@
+{
+  "decision": "RELEASE",
+  "failures": [],
+  "baseline": "/data/eval/results/baseline-ragops.json",
+  "candidate": "/data/eval/results/candidate-ragops.json",
+  "thresholds": {
+    "max_recall_at_5_drop": 0.04,
+    "minimum_human_faithfulness": 0.49,
+    "maximum_latency_p95_ms": 30000,
+    "abstention_correctness_must_not_drop": true
+  }
+}
+RELEASE GATE PASSED

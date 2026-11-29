@@ -1,0 +1,93 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: api-candidate
+  namespace: rahbar
+  labels:
+    app: api
+    release-track: candidate
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: api
+      release-track: candidate
+  template:
+    metadata:
+      labels:
+        app: api
+        release-track: candidate
+    spec:
+      serviceAccountName: api-sa
+      automountServiceAccountToken: false
+      terminationGracePeriodSeconds: 30
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10002
+        runAsGroup: 10002
+        fsGroup: 10002
+      containers:
+        - name: api
+          image: rahbar-api:dev
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - configMapRef:
+                name: rahbar-config
+            - configMapRef:
+                name: rahbar-candidate-config
+          env:
+            - name: TRACE_DIR
+              value: /data/traces
+            - name: LLM_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: rahbar-secret
+                  key: LLM_API_KEY
+                  optional: true
+          ports:
+            - name: http
+              containerPort: 8000
+          startupProbe:
+            httpGet: {path: /healthz, port: 8000}
+            failureThreshold: 30
+            periodSeconds: 2
+            timeoutSeconds: 5
+          livenessProbe:
+            httpGet: {path: /healthz, port: 8000}
+            periodSeconds: 20
+            timeoutSeconds: 5
+            failureThreshold: 6
+          readinessProbe:
+            httpGet: {path: /readyz, port: 8000}
+            periodSeconds: 10
+            timeoutSeconds: 5
+            failureThreshold: 3
+          resources:
+            requests: {cpu: "150m", memory: "256Mi"}
+            limits: {cpu: "1000m", memory: "1Gi"}
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: {drop: [ALL]}
+          volumeMounts:
+            - {name: tmp-dir, mountPath: /tmp}
+            - {name: ragops-data, mountPath: /data}
+      volumes:
+        - name: tmp-dir
+          emptyDir: {}
+        - name: ragops-data
+          persistentVolumeClaim:
+            claimName: ragops-data-pvc
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: api-candidate
+  namespace: rahbar
+spec:
+  type: ClusterIP
+  selector:
+    app: api
+    release-track: candidate
+  ports:
+    - {name: http, port: 8000, targetPort: 8000}

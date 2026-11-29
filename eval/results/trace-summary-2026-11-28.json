@@ -1,0 +1,19 @@
+{
+  "window_hours": 24.0,
+  "since": "2026-11-27T10:46:38.172571+00:00",
+  "queries": 480,
+  "top1_similarity": {
+    "count": 480,
+    "mean": 0.3918,
+    "p50": 0.387,
+    "p95": 0.522
+  },
+  "abstention_rate": 0.7,
+  "cache_hit_rate": 0.0,
+  "injection_attempts_flagged": 15,
+  "stage_latency_p95_ms": {
+    "generation": 44.899,
+    "retrieval": 156.025,
+    "total": 208.584
+  }
+}

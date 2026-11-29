@@ -1,0 +1,16 @@
+{"ts": "2026-11-28T16:13:52Z", "logger": "rahbar.indexer", "msg": "indexer starting", "dummy": false, "embed_model": "nomic-embed-text", "collection": "rahbar-live", "chroma": "chroma:8000", "pod": "indexer-nthp6"}
+fontTools is required to fully parse the encoding of a CFF Type1 font in font dictionary {'/BaseFont': '/DRORAN+MyriadPro-Bold', '/Encoding': '/WinAnsiEncoding', '/FirstChar': 48, '/FontDescriptor': IndirectObject(749, 0, 128417298192320), '/LastChar': 54, '/Subtype': '/Type1', '/Type': '/Font', '/Widths': [555, 0, 555, 0, 0, 0, 555]}, but is not installed. Consider installing fontTools if you encounter encoding problems.
+{"ts": "2026-11-28T16:30:29Z", "logger": "rahbar.indexer", "msg": "verification complete", "seen": 9, "verified": 9, "quarantined": 0, "report": "/data/corpus/reports/verification-20261128T163029Z.json"}
+{"ts": "2026-11-28T16:34:04Z", "logger": "rahbar.indexer", "msg": "chunked", "source": "undergraduate-academic-rules-aug-2023.pdf", "chunks": 114}
+fontTools is required to fully parse the encoding of a CFF Type1 font in font dictionary {'/BaseFont': '/DRORAN+MyriadPro-Bold', '/Encoding': '/WinAnsiEncoding', '/FirstChar': 48, '/FontDescriptor': IndirectObject(749, 0, 128417513290208), '/LastChar': 54, '/Subtype': '/Type1', '/Type': '/Font', '/Widths': [555, 0, 555, 0, 0, 0, 555]}, but is not installed. Consider installing fontTools if you encounter encoding problems.
+{"ts": "2026-11-28T17:28:58Z", "logger": "rahbar.indexer", "msg": "chunked", "source": "academic-rules-handbook-jun-2026.pdf", "chunks": 337}
+{"ts": "2026-11-28T17:28:59Z", "logger": "rahbar.indexer", "msg": "chunked", "source": "prospectus-2026-academic-rules-and-regulations.pdf", "chunks": 39}
+{"ts": "2026-11-28T17:29:28Z", "logger": "rahbar.indexer", "msg": "chunked", "source": "student-handbook-jun-2026.pdf", "chunks": 282}
+{"ts": "2026-11-28T17:29:31Z", "logger": "rahbar.indexer", "msg": "chunked", "source": "annual-report-2019-20.pdf", "chunks": 70}
+{"ts": "2026-11-28T17:29:36Z", "logger": "rahbar.indexer", "msg": "chunked", "source": "annual-report-2023-24.pdf", "chunks": 235}
+{"ts": "2026-11-28T17:29:36Z", "logger": "rahbar.indexer", "msg": "chunked", "source": "fee-structure-2026-27.html", "chunks": 3}
+{"ts": "2026-11-28T17:29:36Z", "logger": "rahbar.indexer", "msg": "chunked", "source": "grading-policy.html", "chunks": 4}
+{"ts": "2026-11-28T17:30:59Z", "logger": "rahbar.indexer", "msg": "chunked", "source": "faculty-entrepreneurship-and-technical-start-ups-policy.pdf", "chunks": 21}
+{"ts": "2026-11-28T17:31:01Z", "logger": "rahbar.indexer", "msg": "incremental plan", "chunks": 1105, "unchanged_chunks": 1035, "chunks_to_embed": 70}
+{"ts": "2026-11-28T17:31:33Z", "logger": "rahbar.indexer", "msg": "incremental update complete", "chunks_embedded": 70, "vector_store_chunks": 1110}
+{"ts": "2026-11-28T17:31:33Z", "logger": "rahbar.indexer", "msg": "indexer finished", "chunks": 1110, "seconds": 1449.9}

@@ -34,6 +34,7 @@ class Settings:
 
     # The embedding pin (section 4.4). The indexer reads the same ConfigMap key.
     embed_model: str = "nomic-embed-text"
+    embed_model_version: str = "nomic-embed-text"
 
     # Vector store
     chroma_host: str = "chroma"
@@ -64,6 +65,7 @@ def get_settings() -> Settings:
         retriever=os.environ.get("RETRIEVER", "stub"),
         llm_provider=os.environ.get("LLM_PROVIDER", "stub"),
         embed_model=os.environ.get("EMBED_MODEL", "nomic-embed-text"),
+        embed_model_version=os.environ.get("EMBED_MODEL_VERSION", os.environ.get("EMBED_MODEL", "nomic-embed-text")),
         chroma_host=os.environ.get("CHROMA_HOST", "chroma"),
         chroma_port=_int("CHROMA_PORT", 8000),
         collection=os.environ.get("CHROMA_COLLECTION", "rahbar"),

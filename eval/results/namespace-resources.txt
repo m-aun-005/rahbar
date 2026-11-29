@@ -1,0 +1,105 @@
+NAME                                   READY   STATUS      RESTARTS      AGE
+pod/api-candidate-79f9cfd7f7-c8w2n     1/1     Running     2 (28m ago)   14h
+pod/api-d845d7f47-mqf42                1/1     Running     2 (28m ago)   14h
+pod/chroma-0                           1/1     Running     7 (28m ago)   45h
+pod/delete-annual-report-demo-z84x7    0/1     Completed   0             11h
+pod/dev-indexer-bb228                  0/1     Completed   0             17d
+pod/index-report-slndp                 0/1     Completed   0             10h
+pod/indexer-candidate-nkmqd            0/1     Completed   0             16h
+pod/indexer-nthp6                      0/1     Completed   0             11h
+pod/ingest-batch-b-hwzsf               0/1     Completed   0             14h
+pod/ingest-candidate-batch-b-5ps6x     0/1     Completed   0             16h
+pod/ragops-baseline-eval-gwsz2         0/1     Completed   0             19h
+pod/ragops-eval-bg9vc                  0/1     Error       0             15h
+pod/redis-698f7dcf9d-r5fz7             1/1     Running     4 (28m ago)   2d14h
+pod/reindex-29931840-wpccr             0/1     Completed   0             27m
+pod/release-gate-check-k47tm           0/1     Completed   0             5m54s
+pod/restore-attendance-2026-09-xq5qf   0/1     Completed   0             14h
+pod/restore-attendance-2026-10-whf59   0/1     Completed   0             14h
+
+NAME                    TYPE        CLUSTER-IP       EXTERNAL-IP   PORT(S)    AGE
+service/api             ClusterIP   10.99.8.225      <none>        8000/TCP   14d
+service/api-candidate   ClusterIP   10.109.193.45    <none>        8000/TCP   2d14h
+service/chroma          ClusterIP   10.98.226.52     <none>        8000/TCP   14d
+service/dev-api         ClusterIP   10.105.172.249   <none>        8000/TCP   17d
+service/dev-chroma      ClusterIP   10.101.133.235   <none>        8000/TCP   17d
+service/dev-redis       ClusterIP   10.100.207.201   <none>        6379/TCP   17d
+service/dev-ui          ClusterIP   10.107.219.132   <none>        8080/TCP   17d
+service/redis           ClusterIP   10.104.135.86    <none>        6379/TCP   14d
+service/ui              ClusterIP   10.101.171.109   <none>        8080/TCP   14d
+
+NAME                            READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/api             1/1     1            1           2d14h
+deployment.apps/api-candidate   1/1     1            1           2d14h
+deployment.apps/dev-api         0/0     0            0           17d
+deployment.apps/dev-redis       0/0     0            0           17d
+deployment.apps/dev-ui          0/0     0            0           17d
+deployment.apps/redis           1/1     1            1           2d14h
+deployment.apps/ui              0/0     0            0           2d14h
+
+NAME                                       DESIRED   CURRENT   READY   AGE
+replicaset.apps/api-5bdf54556b             0         0         0       19h
+replicaset.apps/api-5f667dbfb4             0         0         0       26m
+replicaset.apps/api-64b6c86f6c             0         0         0       2d14h
+replicaset.apps/api-67cfbdb8dd             0         0         0       31h
+replicaset.apps/api-885754747              0         0         0       33h
+replicaset.apps/api-b8f8886b4              0         0         0       19h
+replicaset.apps/api-candidate-5549db54cc   0         0         0       16h
+replicaset.apps/api-candidate-58f4c88447   0         0         0       22h
+replicaset.apps/api-candidate-595d57c45b   0         0         0       22h
+replicaset.apps/api-candidate-5b7b8844b6   0         0         0       21h
+replicaset.apps/api-candidate-5c576f54d4   0         0         0       20h
+replicaset.apps/api-candidate-65bf7d567    0         0         0       22h
+replicaset.apps/api-candidate-6b4bd797d    0         0         0       14h
+replicaset.apps/api-candidate-798df89657   0         0         0       19h
+replicaset.apps/api-candidate-79f9cfd7f7   1         1         1       16h
+replicaset.apps/api-candidate-8579bb7d54   0         0         0       22h
+replicaset.apps/api-candidate-d9f79496f    0         0         0       22h
+replicaset.apps/api-d845d7f47              1         1         1       19h
+replicaset.apps/dev-api-5db787cbf7         0         0         0       17d
+replicaset.apps/dev-api-6db5c68cc8         0         0         0       17d
+replicaset.apps/dev-api-76df6cb9f5         0         0         0       17d
+replicaset.apps/dev-api-7769c6d4cd         0         0         0       17d
+replicaset.apps/dev-api-8d477cfb8          0         0         0       17d
+replicaset.apps/dev-redis-5fb774bbc6       0         0         0       17d
+replicaset.apps/dev-ui-7bd66b5f6           0         0         0       17d
+replicaset.apps/redis-698f7dcf9d           1         1         1       2d14h
+replicaset.apps/ui-5d47f4cddd              0         0         0       2d14h
+
+NAME                          READY   AGE
+statefulset.apps/chroma       1/1     2d14h
+statefulset.apps/dev-chroma   0/0     17d
+
+NAME                        SCHEDULE    TIMEZONE   SUSPEND   ACTIVE   LAST SCHEDULE   AGE
+cronjob.batch/dev-reindex   0 0 * * 0   <none>     True      0        7d3h            17d
+cronjob.batch/reindex       0 0 * * 0   <none>     False     0        3h34m           2d14h
+
+NAME                                   STATUS     COMPLETIONS   DURATION   AGE
+job.batch/delete-annual-report-demo    Complete   1/1           12s        11h
+job.batch/dev-indexer                  Complete   1/1           39s        17d
+job.batch/dev-reindex-29921760         Failed     0/1           2d14h      2d14h
+job.batch/index-report                 Complete   1/1           22s        10h
+job.batch/indexer                      Complete   1/1           78m        11h
+job.batch/indexer-candidate            Complete   1/1           15m        16h
+job.batch/ingest-batch-b               Complete   1/1           9s         14h
+job.batch/ingest-candidate-batch-b     Complete   1/1           22s        16h
+job.batch/ragops-baseline-eval         Complete   1/1           28m        19h
+job.batch/ragops-eval                  Failed     0/1           15h        15h
+job.batch/reindex-29931840             Complete   1/1           7m48s      27m
+job.batch/release-gate-check           Complete   1/1           7s         5m55s
+job.batch/restore-attendance-2026-09   Complete   1/1           9s         14h
+job.batch/restore-attendance-2026-10   Complete   1/1           5s         14h
+
+NAME                                             STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE
+persistentvolumeclaim/chroma-data-chroma-0       Bound    pvc-5f9e61fb-67c9-48ef-b399-32861c176af0   5Gi        RWO            standard       <unset>                 14d
+persistentvolumeclaim/chroma-data-dev-chroma-0   Bound    pvc-ccb21fbc-0ed6-44e3-a5b2-cb34916e7613   5Gi        RWO            standard       <unset>                 17d
+persistentvolumeclaim/dev-redis-pvc              Bound    pvc-61f17fc6-dd88-43ad-afaa-5cf1a8318c40   2Gi        RWO            standard       <unset>                 17d
+persistentvolumeclaim/ragops-data-pvc            Bound    pvc-bb677ee9-98d1-4feb-89aa-d66ce71edec5   4Gi        RWO            standard       <unset>                 2d14h
+persistentvolumeclaim/redis-pvc                  Bound    pvc-c10e3c5d-1d34-46e3-9f37-654590eb5104   2Gi        RWO            standard       <unset>                 14d
+
+NAME                                DATA   AGE
+configmap/dev-rahbar-config         20     17d
+configmap/kube-root-ca.crt          1      17d
+configmap/ragops-gate-config        1      2d14h
+configmap/rahbar-candidate-config   6      2d14h
+configmap/rahbar-config             22     14d

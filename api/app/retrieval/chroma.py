@@ -77,6 +77,7 @@ class ChromaRetriever:
         from chromadb.config import Settings as ChromaSettings
 
         self.settings = settings
+        self.collection_version: str | None = None
         self.client = chromadb.HttpClient(
             host=settings.chroma_host,
             port=settings.chroma_port,
@@ -86,6 +87,7 @@ class ChromaRetriever:
     def verify_embedding_pin(self, collection: Any) -> None:
         """Enforces section 4.4: embedding model in collection metadata must match EMBED_MODEL."""
         meta = collection.metadata or {}
+        self.collection_version = str(meta.get("index_version", self.settings.collection))
         col_model = meta.get("embed_model") or meta.get("embedding_model")
         if col_model and col_model != self.settings.embed_model:
             msg = (
@@ -94,6 +96,9 @@ class ChromaRetriever:
             )
             log.error(msg)
             raise ValueError(msg)
+        col_version = meta.get("embed_model_version")
+        if col_version and col_version != self.settings.embed_model_version:
+            raise ValueError(f"EMBED_MODEL_VERSION mismatch: index={col_version!r}, configured={self.settings.embed_model_version!r}")
 
     def retrieve(self, question: str, k: int) -> list[Passage]:
         """Embed the question with settings.embed_model, query Chroma for top k,
@@ -143,6 +148,8 @@ class ChromaRetriever:
                     section=str(meta.get("section", "General")),
                     page=int(meta["page"]) if "page" in meta and meta["page"] is not None else None,
                     score=similarity,
+                    document_id=str(meta.get("document_id", meta.get("source", "unknown"))),
+                    doc_version=str(meta.get("doc_version", "unknown")),
                 )
             )
 
